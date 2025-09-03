@@ -26,7 +26,12 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Public IP
-        uses: haythem/public-ip@v1
+        uses: haythem/public-ip@v1.3
+
+      - name: Print Public IP
+        run: |
+          echo ${{ steps.ip.outputs.ipv4 }}
+          echo ${{ steps.ip.outputs.ipv6 }}
 
       - name: Setup tmate session
         uses: mxschmitt/action-tmate@v3
